@@ -15,17 +15,13 @@
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
     {
-      "id": "series_source_1",
+      "id": "french_stream_series",
       "type": "series",
-      "enabled": false,
-      "domain": "https://PUT-SERIES-SITE-HERE.com",
-      "direct_url": "",
-      "search_path": "/search",
-      "search_method": "GET",
-      "search_param": "q",
-      "movie_regex": "href=[\"']([^\"']+)[\"'][^>]*>([^<]+)<",
-      "episode_regex": "",
-      "iframe_regex": "<iframe[^>]+src=[\"']([^\"']+)[\"']",
+      "mode": "french_stream",
+      "enabled": true,
+      "domain": "https://french-stream.net",
+      "search_path": "/engine/ajax/search.php",
+      "ep_path": "/ep-data.php?id={news_id}&format=js",
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     }
   ]

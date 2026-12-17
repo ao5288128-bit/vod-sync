@@ -3,13 +3,28 @@
   "timeout_ms": 3000,
   "custom_sources": [
     {
-      "id": "zagziv",
+      "id": "zagziv_movies",
+      "type": "movie",
       "enabled": true,
       "domain": "https://zagziv.com",
       "search_path": "/65b2ee4/home/zagziv",
       "search_method": "POST",
       "search_param": "searchword",
       "movie_regex": "class=[\"']c__titre[\"'][^>]*href=[\"']([^\"']+)[\"'][^>]*>([^<]+)<",
+      "iframe_regex": "<iframe[^>]+src=[\"']([^\"']+)[\"']",
+      "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
+    },
+    {
+      "id": "series_source_1",
+      "type": "series",
+      "enabled": false,
+      "domain": "https://PUT-SERIES-SITE-HERE.com",
+      "direct_url": "",
+      "search_path": "/search",
+      "search_method": "GET",
+      "search_param": "q",
+      "movie_regex": "href=[\"']([^\"']+)[\"'][^>]*>([^<]+)<",
+      "episode_regex": "",
       "iframe_regex": "<iframe[^>]+src=[\"']([^\"']+)[\"']",
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     }

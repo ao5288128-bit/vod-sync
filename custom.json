@@ -4,7 +4,7 @@
   "custom_sources": [
     {
       "id": "zagziv",
-      "enabled": false,
+      "enabled": true,
       "domain": "https://zagziv.com",
       "search_path": "/65b2ee4/home/zagziv",
       "search_method": "POST",

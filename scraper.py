@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import time
 from datetime import datetime, timezone
 
@@ -7,7 +8,10 @@ from autoflix_cli.defaults import DEFAULT_NEW_URL, DEFAULT_PLAYERS, DEFAULT_SOUR
 from autoflix_cli.scraping import coflix, french_stream, movix
 from autoflix_cli.scraping.config import portals, wait_portals
 
-DIST_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DIST_DIR = os.path.join(BASE_DIR, "dist")
+CUSTOM_JSON_PATH = os.path.join(BASE_DIR, "custom.json")
+SCRIPTS_SRC_DIR = os.path.join(BASE_DIR, "scripts")
 
 
 def resolve_provider(name, resolver_fn, fallback_key):
@@ -37,6 +41,33 @@ def resolve_provider(name, resolver_fn, fallback_key):
     }
 
 
+def load_custom_config():
+    if not os.path.exists(CUSTOM_JSON_PATH):
+        return {}
+    try:
+        with open(CUSTOM_JSON_PATH, "r", encoding="utf-8") as cf:
+            data = json.load(cf)
+            if isinstance(data, dict):
+                return data
+            print("Warning: custom.json root must be a JSON object, ignoring.")
+    except Exception as e:
+        print(f"Warning: failed to load custom.json ({type(e).__name__}: {e}), ignoring.")
+    return {}
+
+
+def sync_scripts_dir():
+    dist_scripts_dir = os.path.join(DIST_DIR, "scripts")
+    if os.path.exists(dist_scripts_dir):
+        shutil.rmtree(dist_scripts_dir)
+
+    if os.path.isdir(SCRIPTS_SRC_DIR):
+        shutil.copytree(SCRIPTS_SRC_DIR, dist_scripts_dir)
+        copied = [f for f in os.listdir(dist_scripts_dir) if f.endswith(".js")]
+        print(f"Copied {len(copied)} script(s) to {dist_scripts_dir}: {copied}")
+        return copied
+    return []
+
+
 def main():
     os.makedirs(DIST_DIR, exist_ok=True)
     wait_portals(timeout=15)
@@ -49,10 +80,15 @@ def main():
         "movix": resolve_provider("movix", movix.get_website_url, "movix"),
     }
 
+    custom_data = load_custom_config()
+    copied_scripts = sync_scripts_dir()
+
     config = {
-        "version": 1,
+        "version": custom_data.get("version", 1),
         "updated_at": now_iso,
+        "timeout_ms": custom_data.get("timeout_ms", 3000),
         "providers": providers,
+        "custom_sources": custom_data.get("custom_sources", []),
         "portals": dict(portals) if portals else dict(DEFAULT_SOURCE_PORTAL),
         "url_rewrites": DEFAULT_NEW_URL,
         "players": DEFAULT_PLAYERS,
@@ -81,6 +117,8 @@ def main():
     print(f"Generated {config_path} at {now_iso}")
     for name, info in providers.items():
         print(f"  - {name}: {info['active_url']} ({info['status']}, {info['latency_ms']}ms)")
+    print(f"  - custom_sources: {len(config['custom_sources'])} item(s)")
+    print(f"  - scripts: {len(copied_scripts)} file(s)")
 
 
 if __name__ == "__main__":

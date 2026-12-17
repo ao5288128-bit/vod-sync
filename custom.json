@@ -1,0 +1,16 @@
+{
+  "custom_sources": [
+    {
+      "id": "source_4",
+      "domain": "https://site4.example",
+      "priority": 1,
+      "enabled": true
+    },
+    {
+      "id": "source_5",
+      "domain": "https://site5.example",
+      "priority": 2,
+      "enabled": true
+    }
+  ]
+}

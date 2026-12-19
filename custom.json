@@ -15,6 +15,16 @@
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
     {
+      "id": "french_stream_series",
+      "type": "series",
+      "mode": "french_stream",
+      "enabled": true,
+      "domain": "https://french-stream.net",
+      "search_path": "/engine/ajax/search.php",
+      "ep_path": "/ep-data.php?id={news_id}&format=js",
+      "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
+    },
+    {
       "id": "vixsrc_series",
       "type": "series",
       "mode": "vixsrc",
@@ -35,16 +45,6 @@
       "referer": "https://example.com/",
       "origin": "https://example.com",
       "timeout_ms": 15000
-    },
-    {
-      "id": "french_stream_series",
-      "type": "series",
-      "mode": "french_stream",
-      "enabled": false,
-      "domain": "https://french-stream.net",
-      "search_path": "/engine/ajax/search.php",
-      "ep_path": "/ep-data.php?id={news_id}&format=js",
-      "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "timeout_ms": 3000,
   "custom_sources": [
     {
@@ -15,10 +15,32 @@
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
     {
+      "id": "vixsrc_series",
+      "type": "series",
+      "mode": "vixsrc",
+      "enabled": true,
+      "domain": "https://vixsrc.to",
+      "api_template": "{domain}/api/tv/{tmdb_id}/{season}/{episode}",
+      "referer": "https://vixsrc.to/",
+      "origin": "https://vixsrc.to",
+      "timeout_ms": 15000
+    },
+    {
+      "id": "extra_series_embed",
+      "type": "series",
+      "mode": "webview_embed",
+      "enabled": false,
+      "domain": "https://example.com",
+      "embed_template": "{domain}/embed/tv/{tmdb_id}/{season}/{episode}",
+      "referer": "https://example.com/",
+      "origin": "https://example.com",
+      "timeout_ms": 15000
+    },
+    {
       "id": "french_stream_series",
       "type": "series",
       "mode": "french_stream",
-      "enabled": true,
+      "enabled": false,
       "domain": "https://french-stream.net",
       "search_path": "/engine/ajax/search.php",
       "ep_path": "/ep-data.php?id={news_id}&format=js",

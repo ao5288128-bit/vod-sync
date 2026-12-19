@@ -14,16 +14,17 @@
       "iframe_regex": "<iframe[^>]+src=[\"']([^\"']+)[\"']",
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
-    {
-      "id": "french_stream_series",
-      "type": "series",
-      "mode": "french_stream",
-      "enabled": true,
-      "domain": "https://french-stream.net",
-      "search_path": "/engine/ajax/search.php",
-      "ep_path": "/ep-data.php?id={news_id}&format=js",
-      "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
-    },
+{
+  "id": "moviez_series",
+  "type": "series",
+  "mode": "moviez",
+  "enabled": true,
+  "domain": "https://api.moviez.ac",
+  "ep_path": "/serie/{tmdb_id}/{season}/{episode}?autoplay=1&lang=vf",
+  "check_path": "/api/check/{tmdb_id}",
+  "default_language": "vf",
+  "id_source": "tmdb"
+},
     {
       "id": "vixsrc_series",
       "type": "series",

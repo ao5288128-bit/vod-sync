@@ -1,3 +1,4 @@
+
 {
   "version": 2,
   "timeout_ms": 3000,
@@ -14,26 +15,15 @@
       "iframe_regex": "<iframe[^>]+src=[\"']([^\"']+)[\"']",
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
-{
-  "id": "moviez_series",
-  "type": "series",
-  "mode": "webview_embed",
-  "enabled": false,
-  "domain": "https://api.moviez.ac",
-  "embed_template": "{domain}/serie/{tmdb_id}/{season}/{episode}?autoplay=1&lang=vf",
-  "referer": "https://api.moviez.ac/",
-  "origin": "https://api.moviez.ac",
-  "timeout_ms": 15000
-},
     {
-      "id": "vixsrc_series",
+      "id": "moviez_series",
       "type": "series",
-      "mode": "vixsrc",
+      "mode": "webview_embed",
       "enabled": true,
-      "domain": "https://vixsrc.to",
-      "api_template": "{domain}/api/tv/{tmdb_id}/{season}/{episode}",
-      "referer": "https://vixsrc.to/",
-      "origin": "https://vixsrc.to",
+      "domain": "https://api.moviez.ac",
+      "embed_template": "{domain}/serie/{tmdb_id}/{season}/{episode}?autoplay=1&lang=vf",
+      "referer": "https://api.moviez.ac/",
+      "origin": "https://api.moviez.ac",
       "timeout_ms": 15000
     },
     {

@@ -16,36 +16,15 @@
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
 {
-  "id": "french_stream_series",
+  "id": "frembed_series",
   "type": "series",
-  "mode": "french_stream",
+  "mode": "webview_embed",
   "enabled": true,
-  "domain": "https://french-stream.net",
-  "search_path": "/engine/ajax/search.php",
-  "ep_path": "/ep-data.php?id={news_id}&format=js",
-  "servers": [
-    {
-      "id": "vidzy",
-      "name": "Vidzy",
-      "enabled": true
-    },
-    {
-      "id": "uqload",
-      "name": "Uqload",
-      "enabled": true
-    },
-    {
-      "id": "voe",
-      "name": "Voe",
-      "enabled": true
-    },
-    {
-      "id": "netu",
-      "name": "Netu",
-      "enabled": true
-    }
-  ],
-  "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
+  "domain": "https://frembed.cv",
+  "embed_template": "{domain}/embed/serie/{id}?sa={saison}&epi={episode}",
+  "referer": "https://frembed.cv/",
+  "origin": "https://frembed.cv",
+  "timeout_ms": 15000
     },
     {
       "id": "extra_series_embed",

@@ -17,13 +17,13 @@
 {
   "id": "moviez_series",
   "type": "series",
-  "mode": "moviez",
-  "enabled": true,
+  "mode": "webview_embed",
+  "enabled": false,
   "domain": "https://api.moviez.ac",
-  "ep_path": "/serie/{tmdb_id}/{season}/{episode}?autoplay=1&lang=vf",
-  "check_path": "/api/check/{tmdb_id}",
-  "default_language": "vf",
-  "id_source": "tmdb"
+  "embed_template": "{domain}/serie/{tmdb_id}/{season}/{episode}?autoplay=1&lang=vf",
+  "referer": "https://api.moviez.ac/",
+  "origin": "https://api.moviez.ac",
+  "timeout_ms": 15000
 },
     {
       "id": "vixsrc_series",

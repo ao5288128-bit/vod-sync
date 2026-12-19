@@ -16,15 +16,14 @@
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
     {
-      "id": "moviez_series",
+      "id": "french_stream_series",
       "type": "series",
-      "mode": "webview_embed",
+      "mode": "french_stream",
       "enabled": true,
-      "domain": "https://api.moviez.ac",
-      "embed_template": "{domain}/serie/{tmdb_id}/{season}/{episode}?autoplay=1&lang=vf",
-      "referer": "https://api.moviez.ac/",
-      "origin": "https://api.moviez.ac",
-      "timeout_ms": 15000
+      "domain": "https://french-stream.net",
+      "search_path": "/engine/ajax/search.php",
+      "ep_path": "/ep-data.php?id={news_id}&format=js",
+      "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
     {
       "id": "extra_series_embed",

@@ -1,4 +1,3 @@
-
 {
   "version": 2,
   "timeout_ms": 3000,
@@ -15,16 +14,26 @@
       "iframe_regex": "<iframe[^>]+src=[\"']([^\"']+)[\"']",
       "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
     },
-{
-  "id": "frembed_series",
-  "type": "series",
-  "mode": "webview_embed",
-  "enabled": true,
-  "domain": "https://frembed.cv",
-  "embed_template": "{domain}/embed/serie/{id}?sa={saison}&epi={episode}",
-  "referer": "https://frembed.cv/",
-  "origin": "https://frembed.cv",
-  "timeout_ms": 15000
+    {
+      "id": "french_stream_series",
+      "type": "series",
+      "mode": "french_stream",
+      "enabled": true,
+      "domain": "https://french-stream.net",
+      "search_path": "/engine/ajax/search.php",
+      "ep_path": "/ep-data.php?id={news_id}&format=js",
+      "stream_regex": "https?://[^\\s\"'<>\\\\]+\\.(?:m3u8|mp4)[^\\s\"'<>\\\\]*"
+    },
+    {
+      "id": "vixsrc_series",
+      "type": "series",
+      "mode": "vixsrc",
+      "enabled": true,
+      "domain": "https://vixsrc.to",
+      "api_template": "{domain}/api/tv/{tmdb_id}/{season}/{episode}",
+      "referer": "https://vixsrc.to/",
+      "origin": "https://vixsrc.to",
+      "timeout_ms": 15000
     },
     {
       "id": "extra_series_embed",
